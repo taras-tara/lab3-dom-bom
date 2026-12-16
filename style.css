@@ -1,0 +1,62 @@
+:root {
+  --bg: #f4f6fb; --card: #fff; --text: #1d2433; --muted: #6a7389;
+  --accent: #3b5bdb; --accent-soft: #e7ecff; --border: #d9deea; --danger: #d6336c;
+}
+body.dark {
+  --bg: #12151d; --card: #1b2030; --text: #e6e9f2; --muted: #98a1b8;
+  --accent: #7c9bff; --accent-soft: #263058; --border: #2f3650; --danger: #ff6b9b;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; transition: background .2s; }
+.page-header { padding: 28px 16px 12px; text-align: center; }
+.page-header h1 { margin: 0 0 4px; font-size: 1.8rem; }
+.page-header p { margin: 0; color: var(--muted); }
+.toc { margin-top: 12px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.toc a { padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); text-decoration: none; font-size: .9rem; }
+main { max-width: 860px; margin: 0 auto; padding: 8px 16px 48px; display: grid; gap: 20px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+.card h2 { margin: 0 0 12px; font-size: 1.2rem; }
+.muted { color: var(--muted); font-size: .9rem; }
+code { background: var(--accent-soft); padding: 1px 6px; border-radius: 4px; font-size: .85em; }
+button { font: inherit; cursor: pointer; border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 8px; padding: 7px 14px; }
+button:hover { border-color: var(--accent); }
+button.primary, button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+input[type=text], select { font: inherit; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--text); }
+.hidden { display: none; }
+
+/* 1 */
+#todo-form { display: flex; gap: 8px; }
+#todo-form input { flex: 1; }
+.filters { display: flex; gap: 6px; margin: 12px 0; }
+#todo-list { list-style: none; margin: 0; padding: 0; }
+#todo-list li { display: flex; align-items: center; gap: 10px; padding: 8px 4px; border-bottom: 1px solid var(--border); }
+#todo-list li span { flex: 1; word-break: break-word; }
+#todo-list li.done span { text-decoration: line-through; color: var(--muted); }
+#todo-list .del { color: var(--danger); padding: 2px 10px; }
+
+/* 2 */
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+#bench-log { background: #0f1420; color: #b8f5c8; padding: 12px; border-radius: 8px; font-size: .85rem; min-height: 60px; white-space: pre-wrap; }
+#bench-result, #bench-table { width: 100%; border-collapse: collapse; font-size: .9rem; margin-top: 8px; }
+#bench-result th, #bench-result td, #bench-table th, #bench-table td { border: 1px solid var(--border); padding: 4px 8px; text-align: left; }
+.table-wrap { max-height: 220px; overflow: auto; margin-top: 10px; border-radius: 6px; }
+
+/* 3 */
+.tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--border); }
+.tabs a { padding: 8px 18px; text-decoration: none; color: var(--muted); border-radius: 8px 8px 0 0; }
+.tabs a.active { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.view { padding: 16px 4px; min-height: 140px; }
+.view h3 { margin-top: 0; }
+.view dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; }
+.view dt { color: var(--muted); }
+.view dd { margin: 0; }
+
+/* 4 */
+#container { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.item { border: 1px solid var(--border); border-radius: 10px; padding: 12px; cursor: pointer; transition: transform .1s, border-color .1s; }
+.item:hover { transform: translateY(-2px); border-color: var(--accent); }
+.item.selected { background: var(--accent-soft); border-color: var(--accent); }
+.item h4 { margin: 0 0 4px; font-size: 1rem; }
+.item p { margin: 0; font-size: .85rem; color: var(--muted); }
+.item .badge { display: inline-block; margin-top: 6px; font-size: .75rem; padding: 1px 8px; border-radius: 999px; background: var(--accent); color: #fff; }
+.info-box { margin-top: 12px; padding: 10px 12px; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 4px; }

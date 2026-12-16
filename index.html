@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лабораторна робота №3 — DOM та BOM</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>Лабораторна робота №3</h1>
+    <p>Об'єктні моделі браузера: DOM та BOM · Каплюк Т. Т., ШІ-23</p>
+    <nav class="toc">
+      <a href="#task1">Завдання 1</a>
+      <a href="#task2">Завдання 2</a>
+      <a href="#task3">Завдання 3</a>
+      <a href="#task4">Завдання 4</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ЗАВДАННЯ 1 -->
+    <section id="task1" class="card">
+      <h2>Завдання 1. Список задач (DOM Tree Manipulation)</h2>
+      <form id="todo-form" autocomplete="off">
+        <input id="todo-input" type="text" placeholder="Нова задача…" maxlength="120" required>
+        <button type="submit">Додати</button>
+      </form>
+      <div class="filters" id="todo-filters">
+        <button type="button" data-filter="all" class="active">Усі</button>
+        <button type="button" data-filter="active">Активні</button>
+        <button type="button" data-filter="done">Виконані</button>
+      </div>
+      <ul id="todo-list"></ul>
+      <p id="todo-counter" class="muted"></p>
+    </section>
+
+    <!-- ЗАВДАННЯ 2 -->
+    <section id="task2" class="card">
+      <h2>Завдання 2. Продуктивність: DocumentFragment</h2>
+      <p class="muted">Вставка 2000 рядків у таблицю. Кожен вимір завершується примусовим розрахунком
+        layout (<code>offsetHeight</code>), тому час включає вартість Reflow.</p>
+      <div class="controls">
+        <button id="run-a" type="button">Варіант А: пряма вставка</button>
+        <button id="run-b" type="button">Варіант Б: DocumentFragment</button>
+        <button id="run-both" type="button" class="primary">Порівняти (5 запусків)</button>
+        <label><input type="checkbox" id="force-reflow"> Примусовий Reflow на кожній ітерації (варіант А)</label>
+      </div>
+      <pre id="bench-log" aria-live="polite">Натисніть кнопку, щоб запустити тест…</pre>
+      <table id="bench-result" class="hidden">
+        <thead><tr><th>Запуск</th><th>А, мс</th><th>Б, мс</th><th>А / Б</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="table-wrap">
+        <table id="bench-table">
+          <thead><tr><th>#</th><th>Назва</th><th>Значення</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ЗАВДАННЯ 3 -->
+    <section id="task3" class="card">
+      <h2>Завдання 3. SPA-роутер (History API)</h2>
+      <nav id="tabs" class="tabs" role="tablist">
+        <a href="#/home" data-route="home" role="tab">Головна</a>
+        <a href="#/profile" data-route="profile" role="tab">Профіль</a>
+        <a href="#/settings" data-route="settings" role="tab">Налаштування</a>
+      </nav>
+      <div id="view" class="view" role="tabpanel"></div>
+      <p class="muted">URL: <code id="url-display"></code> · записів в історії: <code id="history-len"></code></p>
+    </section>
+
+    <!-- ЗАВДАННЯ 4 -->
+    <section id="task4" class="card">
+      <h2>Завдання 4. Делегування подій</h2>
+      <p class="muted">Один слухач <code>click</code> на <code>#container</code>; елемент визначається через
+        <code>event.target.closest('.item')</code>.</p>
+      <div class="controls">
+        <button id="add-fact" type="button">Додати картку динамічно</button>
+      </div>
+      <div id="container"></div>
+      <p id="fact-info" class="info-box">Клікніть на картку…</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
